@@ -1,5 +1,6 @@
 import React from 'react';
-import { Github, Code2, ExternalLink } from 'lucide-react';
+import { Code2, ExternalLink } from 'lucide-react';
+import Github from './icons/Github';
 
 const EndOfServiceScreen = () => {
   return (
