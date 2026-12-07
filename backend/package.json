@@ -27,7 +27,7 @@
     "contest-admin": "node utils/grantContestAdmin.js"
   },
   "dependencies": {
-    "@clerk/express": "^1.7.17",
+    "@clerk/express": "^2.1.103",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
