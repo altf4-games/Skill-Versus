@@ -42,15 +42,6 @@ router.get("/problems/list", requireAuth(), async (_req, res) => {
 // Room management
 router.post("/create", apiRequireAuth, createDuel);
 
-// Test bypass route for debugging Clerk
-router.post("/create-test", async (req, res, next) => {
-  req.auth = { userId: "user_2l7T9kC71m3" }; // we will get the first user ID from DB in controller
-  const User = (await import("../models/User.js")).default;
-  const user = await User.findOne();
-  if (user) req.auth.userId = user.clerkId;
-  next();
-}, createDuel);
-
 router.post("/create-typing", apiRequireAuth, createTypingDuel);
 router.get("/room/:roomCode", apiRequireAuth, getRoom);
 router.post("/join/:roomCode", apiRequireAuth, joinDuel);
