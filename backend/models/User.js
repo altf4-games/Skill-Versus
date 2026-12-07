@@ -136,7 +136,7 @@ userSchema.index({ "stats.xp": -1 });
 userSchema.index({ "stats.rank": 1 });
 
 // Pre-save middleware to ensure streak fields exist for backward compatibility
-userSchema.pre('save', function(next) {
+userSchema.pre('save', function() {
   // Initialize streak fields if they don't exist
   if (this.stats.streak === undefined) {
     this.stats.streak = 0;
@@ -147,7 +147,6 @@ userSchema.pre('save', function(next) {
   if (this.stats.lastActivityDate === undefined) {
     this.stats.lastActivityDate = null;
   }
-  next();
 });
 
 // Virtual for win rate

@@ -5,6 +5,7 @@ import Problem from "../models/Problem.js";
 import User from "../models/User.js";
 import ratingService from "../services/ratingService.js";
 import { handleContestEnd } from "../services/contestStatusUpdater.js";
+import { getUserId } from "../middleware/auth.js";
 
 // Get all contests (public listing)
 export const getAllContests = async (req, res) => {
@@ -47,7 +48,7 @@ export const getAllContests = async (req, res) => {
 export const getContestDetails = async (req, res) => {
   try {
     const { contestId } = req.params;
-    const clerkUserId = req.auth?.userId;
+    const clerkUserId = getUserId(req);
 
     const contest = await Contest.findById(contestId)
       .populate(
@@ -120,7 +121,7 @@ export const getContestDetails = async (req, res) => {
 // Create contest (admin only)
 export const createContest = async (req, res) => {
   try {
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     // Check if user is contest admin
     const user = await User.findOne({ clerkId: userId });
@@ -209,7 +210,7 @@ export const createContest = async (req, res) => {
 export const registerForContest = async (req, res) => {
   try {
     const { contestId } = req.params;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     const user = await User.findOne({ clerkId: userId });
     if (!user) {
@@ -370,7 +371,7 @@ export const generateLeaderboard = async (contestId, isVirtual = false) => {
 export const getUserContestSubmissions = async (req, res) => {
   try {
     const { contestId } = req.params;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
     const { virtual = false } = req.query;
 
     const user = await User.findOne({ clerkId: userId });
@@ -398,7 +399,7 @@ export const getUserContestSubmissions = async (req, res) => {
 export const startVirtualContest = async (req, res) => {
   try {
     const { contestId } = req.params;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     const user = await User.findOne({ clerkId: userId });
     if (!user) {
@@ -465,7 +466,7 @@ export const updateContestStatus = async (req, res) => {
   try {
     const { contestId } = req.params;
     const { status } = req.body;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     // Check if user is contest admin
     const user = await User.findOne({ clerkId: userId });
@@ -526,7 +527,7 @@ export const extendContestTime = async (req, res) => {
   try {
     const { contestId } = req.params;
     const { additionalMinutes } = req.body;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     // Check if user is contest admin
     const user = await User.findOne({ clerkId: userId });
@@ -591,7 +592,7 @@ export const extendContestTime = async (req, res) => {
 export const getDisqualificationStatus = async (req, res) => {
   try {
     const { contestId } = req.params;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     const user = await User.findOne({ clerkId: userId });
     if (!user) {
@@ -616,7 +617,7 @@ export const handleAntiCheatViolation = async (req, res) => {
   try {
     const { contestId } = req.params;
     const { violation, isVirtual } = req.body;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     const user = await User.findOne({ clerkId: userId });
     if (!user) {
@@ -698,7 +699,7 @@ export const getVirtualContestRankings = async (req, res) => {
 export const getContestProblems = async (req, res) => {
   try {
     const { contestId } = req.params;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     const user = await User.findOne({ clerkId: userId });
     if (!user) {

@@ -314,9 +314,8 @@ contestSchema.methods.getDisqualifiedUserIds = function () {
 };
 
 // Pre-save middleware to update status
-contestSchema.pre("save", function (next) {
+contestSchema.pre("save", function () {
   this.updateStatus();
-  next();
 });
 
 export default mongoose.model("Contest", contestSchema);
