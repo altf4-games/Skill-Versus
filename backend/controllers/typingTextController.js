@@ -1,5 +1,6 @@
 import TypingText from "../models/TypingText.js";
 import { typingTexts } from "../utils/typingTexts.js";
+import { getUserId } from "../middleware/auth.js";
 
 class TypingTextController {
   // Seed database with initial typing texts
@@ -138,8 +139,8 @@ class TypingTextController {
         text: text.trim(),
         difficulty,
         category: category.trim(),
-        createdBy: req.auth?.userId
-          ? await getUserIdFromClerkId(req.auth.userId)
+        createdBy: getUserId(req)
+          ? await getUserIdFromClerkId(getUserId(req))
           : null,
       });
 

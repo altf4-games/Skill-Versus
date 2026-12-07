@@ -2,6 +2,7 @@ import User from "../models/User.js";
 import ContestRanking from "../models/ContestRanking.js";
 import DuelHistory from "../models/DuelHistory.js";
 import ratingService from "../services/ratingService.js";
+import { getUserId } from "../middleware/auth.js";
 
 // Get global leaderboard combining all achievements
 export const getGlobalLeaderboard = async (req, res) => {
@@ -411,7 +412,7 @@ export const getWeeklyLeaderboard = async (req, res) => {
 // Get user's comprehensive stats
 export const getUserStats = async (req, res) => {
   try {
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
     
     const user = await User.findOne({ clerkId: userId });
     if (!user) {

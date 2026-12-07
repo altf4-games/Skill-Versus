@@ -27,13 +27,13 @@
     "contest-admin": "node utils/grantContestAdmin.js"
   },
   "dependencies": {
-    "@clerk/express": "^1.7.17",
+    "@clerk/express": "^2.1.105",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
-    "dotenv": "^17.2.1",
-    "express": "^4.19.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.17.0",
+    "mongoose": "^9.13.2",
     "pusher": "^5.3.2",
     "serverless-http": "^4.0.0"
   },

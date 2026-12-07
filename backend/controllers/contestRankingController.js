@@ -1,6 +1,7 @@
 import ContestRanking from "../models/ContestRanking.js";
 import User from "../models/User.js";
 import ratingService from "../services/ratingService.js";
+import { getUserId } from "../middleware/auth.js";
 
 // Get global contest rankings
 export const getGlobalRankings = async (req, res) => {
@@ -29,7 +30,7 @@ export const getGlobalRankings = async (req, res) => {
 // Get user's contest ranking
 export const getUserRanking = async (req, res) => {
   try {
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
     
     const user = await User.findOne({ clerkId: userId });
     if (!user) {
@@ -118,7 +119,7 @@ export const getRankingStats = async (req, res) => {
 // Get user's rating history
 export const getUserRatingHistory = async (req, res) => {
   try {
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
     
     const user = await User.findOne({ clerkId: userId });
     if (!user) {

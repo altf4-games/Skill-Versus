@@ -356,7 +356,7 @@ export const updateOnlineStatus = async (req, res) => {
         isOnline: Boolean(isOnline),
         lastActive: new Date(),
       },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!user) {

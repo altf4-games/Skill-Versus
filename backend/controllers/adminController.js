@@ -4,11 +4,12 @@ import User from "../models/User.js";
 import ContestRanking from "../models/ContestRanking.js";
 import ContestSubmission from "../models/ContestSubmission.js";
 import { generateLeaderboard } from "./contestController.js";
+import { getUserId } from "../middleware/auth.js";
 
 // Middleware to check if user is contest admin
 export const checkContestAdmin = async (req, res, next) => {
   try {
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
     const user = await User.findOne({ clerkId: userId });
 
     if (!user || !user.contestAdmin) {

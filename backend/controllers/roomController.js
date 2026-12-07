@@ -8,6 +8,7 @@ import {
   calculateTypingStats,
 } from "../utils/typingTexts.js";
 import { calculateXPGain } from "../utils/helpers.js";
+import { getUserId } from "../middleware/auth.js";
 
 function generateRoomCode() {
   return Math.random().toString(36).substring(2, 8).toUpperCase();
@@ -99,9 +100,9 @@ async function updateUserStats(userId, isWinner) {
 // POST /api/duels/create
 export const createDuel = async (req, res) => {
   try {
-    console.log("createDuel called! body:", req.body, "authId:", req.auth?.userId);
+    console.log("createDuel called! body:", req.body, "authId:", getUserId(req));
     const { timeLimit = 30 } = req.body;
-    const clerkId = req.auth.userId;
+    const clerkId = getUserId(req);
 
     const user = await User.findOne({ clerkId });
     if (!user) return res.status(404).json({ error: "User not found" });
@@ -171,7 +172,7 @@ export const createDuel = async (req, res) => {
 export const createTypingDuel = async (req, res) => {
   try {
     const { timeLimit = 30, difficulty = null } = req.body;
-    const clerkId = req.auth.userId;
+    const clerkId = getUserId(req);
 
     const user = await User.findOne({ clerkId });
     if (!user) return res.status(404).json({ error: "User not found" });
@@ -247,7 +248,7 @@ export const getRoom = async (req, res) => {
 export const joinDuel = async (req, res) => {
   try {
     const { roomCode } = req.params;
-    const clerkId = req.auth.userId;
+    const clerkId = getUserId(req);
 
     const user = await User.findOne({ clerkId });
     if (!user) return res.status(404).json({ error: "User not found" });
@@ -297,7 +298,7 @@ export const joinDuel = async (req, res) => {
 export const toggleReady = async (req, res) => {
   try {
     const { roomCode } = req.params;
-    const clerkId = req.auth.userId;
+    const clerkId = getUserId(req);
 
     const user = await User.findOne({ clerkId });
     if (!user) return res.status(404).json({ error: "User not found" });
@@ -378,7 +379,7 @@ export const submitCode = async (req, res) => {
   try {
     const { roomCode } = req.params;
     const { code, language, result } = req.body;
-    const clerkId = req.auth.userId;
+    const clerkId = getUserId(req);
 
     const user = await User.findOne({ clerkId });
     if (!user) return res.status(404).json({ error: "User not found" });
@@ -447,7 +448,7 @@ export const finishTyping = async (req, res) => {
   try {
     const { roomCode } = req.params;
     const { typingStats } = req.body;
-    const clerkId = req.auth.userId;
+    const clerkId = getUserId(req);
 
     const user = await User.findOne({ clerkId });
     if (!user) return res.status(404).json({ error: "User not found" });
@@ -518,7 +519,7 @@ export const updateTypingProgress = async (req, res) => {
   try {
     const { roomCode } = req.params;
     const { progress } = req.body;
-    const clerkId = req.auth.userId;
+    const clerkId = getUserId(req);
 
     const user = await User.findOne({ clerkId });
     if (!user) return res.status(404).json({ error: "User not found" });
@@ -542,7 +543,7 @@ export const sendChat = async (req, res) => {
   try {
     const { roomCode } = req.params;
     const { message } = req.body;
-    const clerkId = req.auth.userId;
+    const clerkId = getUserId(req);
 
     const user = await User.findOne({ clerkId });
     if (!user) return res.status(404).json({ error: "User not found" });

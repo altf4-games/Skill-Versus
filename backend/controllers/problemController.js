@@ -1,5 +1,6 @@
 import Problem from "../models/Problem.js";
 import User from "../models/User.js";
+import { getUserId } from "../middleware/auth.js";
 
 // Seed Two Sum problem
 export const seedTwoSumProblem = async (req, res) => {
@@ -104,7 +105,7 @@ You can return the answer in any order.`,
 // Create a new problem (admin only)
 export const createProblem = async (req, res) => {
   try {
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     // Check if user is contest admin
     const user = await User.findOne({ clerkId: userId });

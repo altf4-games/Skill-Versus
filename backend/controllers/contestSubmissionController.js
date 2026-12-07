@@ -3,13 +3,14 @@ import ContestSubmission from "../models/ContestSubmission.js";
 import Problem from "../models/Problem.js";
 import User from "../models/User.js";
 import * as judge0Controller from "./judge0Controller.js";
+import { getUserId } from "../middleware/auth.js";
 
 // Submit code for contest problem
 export const submitContestCode = async (req, res) => {
   try {
     const { contestId, problemId } = req.params;
     const { code, language, isVirtual = false, virtualStartTime, antiCheatViolations = [] } = req.body;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
 
     console.log(`Contest submission received: Contest=${contestId}, Problem=${problemId}, Language=${language}, User=${userId}`);
 
@@ -197,7 +198,7 @@ export const submitContestCode = async (req, res) => {
 export const getSubmissionStatus = async (req, res) => {
   try {
     const { submissionId } = req.params;
-    const userId = req.auth.userId;
+    const userId = getUserId(req);
     
     const user = await User.findOne({ clerkId: userId });
     if (!user) {

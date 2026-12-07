@@ -1,10 +1,11 @@
 import express from "express";
 import { requireAuth } from "@clerk/express";
+import { getUserId } from "../middleware/auth.js";
 
 // Custom API-friendly auth middleware to prevent 302 redirects
 const apiRequireAuth = (req, res, next) => {
-  if (!req.auth || !req.auth.userId) {
-    console.warn(`[Auth] Rejected API request to ${req.originalUrl}. Auth State:`, req.auth);
+  if (!getUserId(req)) {
+    console.warn(`[Auth] Rejected API request to ${req.originalUrl}.`);
     return res.status(401).json({ error: "Unauthorized", message: "Missing or invalid authentication token" });
   }
   next();

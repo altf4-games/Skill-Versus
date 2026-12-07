@@ -35,8 +35,15 @@ app.use(
   })
 );
 
+// Express 5 changed two defaults; keep the Express 4 behaviour the routes rely on.
+app.set("query parser", "extended");
+
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+app.use((req, _res, next) => {
+  if (req.body === undefined) req.body = {};
+  next();
+});
 
 // Add Clerk middleware
 app.use(clerkMiddleware());
@@ -58,7 +65,7 @@ app.get("/", (_req, res) => {
 });
 
 // 404 handler
-app.use("*", (req, res) => {
+app.use((req, res) => {
   res.status(404).json({
     error: "Route not found",
     message: `The endpoint ${req.originalUrl} does not exist`,
